@@ -9,7 +9,7 @@ Users can create, view, edit, delete and complete tasks. Tasks can also be filte
 - Create new tasks with a title, description and priority
 - View all tasks in an animated infinite carousel
 - Edit existing tasks
-- Delete tasks
+- Delete tasks with confirmation
 - Mark tasks as completed or incomplete
 - Filter tasks by All, Pending and Completed
 - Search tasks by title or description
@@ -82,7 +82,7 @@ npm run dev
 
 ### 3. Start the frontend
 
-Open a second terminal:
+Open a second terminal from the project root:
 
 ```bash
 cd frontend
@@ -97,6 +97,7 @@ Open the local URL displayed by Vite in your terminal.
 Base URL: `http://localhost:4000/api/tasks`
 
 | Method | Endpoint | Description |
+|---|---|---|
 | GET | `/api/tasks` | Retrieve all tasks |
 | POST | `/api/tasks` | Create a new task |
 | PUT | `/api/tasks/:id` | Update an existing task |
@@ -121,7 +122,7 @@ Base URL: `http://localhost:4000/api/tasks`
 - Tasks are stored in an in-memory array, as required by the assignment. Data resets when the backend server restarts.
 - The frontend communicates with the backend through HTTP requests.
 - The carousel is implemented using React and CSS without an external carousel library.
-- The carousel starts moving automatically when there are at least 4 tasks. With fewer than 4 tasks, it displays them without animation to avoid an awkward or repetitive scrolling effect. 
+- The carousel starts moving automatically when there are at least 4 tasks. With fewer than 4 tasks, it displays them without animation to avoid an awkward or repetitive scrolling effect.
 - Search and filtering are handled on the frontend.
 - Task priorities are limited to low, medium and high.
 - No authentication or database is included.

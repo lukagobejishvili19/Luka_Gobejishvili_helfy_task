@@ -8,18 +8,20 @@ function TaskForm({ onCreate }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-
+    
     if (!title.trim()) return;
-
-    await onCreate({
-      title: title.trim(),
-      description: description.trim(),
-      priority
+    
+    const success = await onCreate({
+        title: title.trim(),
+        description: description.trim(),
+        priority
     });
 
-    setTitle('');
-    setDescription('');
-    setPriority('medium');
+    if (success) {
+        setTitle('');
+        setDescription('');
+        setPriority('medium');
+    }
   }
 
   return (
@@ -41,7 +43,7 @@ function TaskForm({ onCreate }) {
       />
 
       <textarea
-        placeholder="Add a description (optional)"
+        placeholder="Add a description"
         value={description}
         onChange={event => setDescription(event.target.value)}
         rows="2"

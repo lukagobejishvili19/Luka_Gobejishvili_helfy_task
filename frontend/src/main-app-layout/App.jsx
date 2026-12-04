@@ -42,8 +42,10 @@ function App() {
       const newTask = await createTask(taskData);
       setTasks(current => [...current, newTask]);
       setError('');
+      return true;
     } catch (err) {
       setError('Could not create task.');
+      return false;
     }
   }
 
@@ -61,11 +63,16 @@ function App() {
   async function handleUpdate(id, taskData) {
     try {
       const updatedTask = await updateTask(id, taskData);
+
       setTasks(current =>
         current.map(task => task.id === id ? updatedTask : task)
       );
+
+      setError('');
+      return true;
     } catch (err) {
       setError('Could not edit task.');
+      return false;
     }
   }
 
